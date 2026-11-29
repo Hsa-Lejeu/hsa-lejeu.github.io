@@ -456,3 +456,8 @@ Versions du 19 au 25 novembre 2026 (v818-v822, notées en v822 d'après les dép
   - Gazette : photo plus petite (24 % de la hauteur, 78 % de la largeur ; scène dessinée 22 %), titre centré, plus de lettrine (elle coupait « « Q ui »), plus de commentaire de Camille sous les articles.
   - Boutons des panneaux d'onglets contenant un mot du glossaire : plus d'enveloppe `span.glw` dans `#side` (elle empêchait `tagB` d'y poser l'étiquette : formations en texte centré) ; étiquette d'état acceptée jusqu'à 30 caractères (« de retour, plein dans 14 j »).
   - Équipe en poste : portrait de chaque collègue (`.rspt`, canevas `.pcv` peints par `drawPts`), comme dans Recruter.
+- v852 :
+  - Objectif de l'année (`#objp`) : le premier toucher déroule sous lui la liste des objectifs de l'année (`#objdd`, ✔ barrés ou ○, révélée de haut en bas en `steps(5)`, `window.__OBJ` exposé), le second toucher (sur l'objectif ou la liste) ouvre la fenêtre `objOpen`. Toucher ailleurs, une fenêtre ou 9 s la referment. Écoute en capture sur `document` (le `onclick` d'origine n'est plus atteint).
+  - Effets en cours (`#rdfx`) : la liste dépliée apparaît en animation (cadre révélé, lignes décalées), plus d'un coup.
+  - Fermeture à 15 h 30 : la grande enseigne `ens('FERME À 15 H 30')` devant l'accueil est remplacée par une petite plaque « FERME 15H30 » dessinée (27 × 6,5 unités) ; la pastille d'effet en haut dit déjà la durée.
+  - Courrier de doléances : son à l'arrivée de la lettre (`open`, puis `page`).
