@@ -461,3 +461,4 @@ Versions du 19 au 25 novembre 2026 (v818-v822, notées en v822 d'après les dép
   - Effets en cours (`#rdfx`) : la liste dépliée apparaît en animation (cadre révélé, lignes décalées), plus d'un coup.
   - Fermeture à 15 h 30 : la grande enseigne `ens('FERME À 15 H 30')` devant l'accueil est remplacée par une petite plaque « FERME 15H30 » dessinée (27 × 6,5 unités) ; la pastille d'effet en haut dit déjà la durée.
   - Courrier de doléances : son à l'arrivée de la lettre (`open`, puis `page`).
+- v853 : accueil — « Ma collection de cartes » devient « Collection de cartes » ; la rangée `.splrow` (boutons du milieu + vignettes) prend la largeur de « Nouvelle partie » (correction `__uiv`, `<style id="splv853">`), ses boutons ne débordent plus à gauche ; « Continuer » sans lettres cernées de vert (texte sombre), entouré d'un cadre jaune et sombre (`box-shadow`).
