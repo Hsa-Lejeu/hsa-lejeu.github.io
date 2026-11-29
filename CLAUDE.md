@@ -462,3 +462,8 @@ Versions du 19 au 25 novembre 2026 (v818-v822, notées en v822 d'après les dép
   - Fermeture à 15 h 30 : la grande enseigne `ens('FERME À 15 H 30')` devant l'accueil est remplacée par une petite plaque « FERME 15H30 » dessinée (27 × 6,5 unités) ; la pastille d'effet en haut dit déjà la durée.
   - Courrier de doléances : son à l'arrivée de la lettre (`open`, puis `page`).
 - v853 : accueil — « Ma collection de cartes » devient « Collection de cartes » ; la rangée `.splrow` (boutons du milieu + vignettes) prend la largeur de « Nouvelle partie » (correction `__uiv`, `<style id="splv853">`), ses boutons ne débordent plus à gauche ; « Continuer » sans lettres cernées de vert (texte sombre), entouré d'un cadre jaune et sombre (`box-shadow`).
+- v854 :
+  - Cartes des bâtiments du quartier (`#bldp`) : croix de fermeture petite (30 px), le texte ne passe plus dessous (marges de `h4` et `p`) ; l'état ne garde que ce qui précède « · » (« Partenaire », plus « Partenaire · 27 denrées en cuisine ») ; « 0 € » s'affiche « Gratuit ». `window.__bldOpen(i)` et `window.__BLD` pour les tests.
+  - Toucher un bâtiment ne fait rien quand la ville est vue de loin (`Z.s < 1,45` ; zoom 1 à 5, 1,97 au départ) : on touchait des cartes par erreur.
+  - Étiquette à droite des boutons des onglets (`tagB`) : aussi pour un état désactivé long (« 🔒 recruter dans la salle concernée », « halte fermée aujourd'hui ») ; au-delà de 16 caractères, l'étiquette passe sur deux lignes (`.ptg.plg`). Un prix de 0 € s'affiche « Gratuit ».
+  - Contrôle automatique : `node outils/boutons-etiquettes.js URL` parcourt les parties de test an 1, 2, 3, tous les onglets et sous-onglets, et liste les boutons d'action sans étiquette (objectif : 0).
