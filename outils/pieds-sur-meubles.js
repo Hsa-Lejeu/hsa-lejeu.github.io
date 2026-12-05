@@ -8,7 +8,7 @@
 // celles qui dépendent d'une variable inconnue sont comptées « non jouées ».
 const { chromium } = require('playwright'); const fs = require('fs');
 const URL = process.argv[2] || 'http://localhost:8767/index.html', OUT = process.argv[3] || 'pieds-sur-meubles.png';
-const OK = /shop|tree|lamp_s|hydr|rug|yoga|chair|sofa|arm_|bed|recl|seat|bench|stool|wc|bal_|bl_|bub|mat|jwall|bars|window|poster|lamp|plant|stoveh/;
+const OK = /shop|tree|lamp_s|hydr|rug|yoga|chair|sofa|arm_|bed|recl|seat|bench|stool|wc|bal_|bl_|bub|mat|jwall|bars|window|poster|lamp|plant|stoveh|estrade|fs_stage/;
 function bodies(s) { // toutes les scènes « draw: » du code
   const out = []; let i = 0;
   while ((i = s.indexOf('draw:', i)) >= 0) {
