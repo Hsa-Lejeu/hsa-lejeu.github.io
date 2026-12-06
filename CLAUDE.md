@@ -653,3 +653,10 @@ Versions du 19 au 25 novembre 2026 (v818-v822, notées en v822 d'après les dép
   - Fiche de salle : « ce mois-ci » au lieu de « passages ».
   - Carte des tournées : vue de départ centrée sur l'endroit qui montre le plus d'épingles (`bestC`), flèches des bords sur un rond sombre ; en paysage, bandeau « Nouveau ! » en bas à gauche.
   - `finModal()` appelé par script passe par la file des fenêtres : poser `AG.rel=1` avant pour l'ouvrir sur le banc.
+- v969 (rapport des bugs graphiques du 6 décembre, `/home/claude/w/ag_bugs/rapport.md` hors dépôt) :
+  - Tablettes : les onglets de classeur (script v953) et la croix (`#phead`) étaient placés en px d'écran alors qu'un ancêtre est agrandi par `zoom` (v820) : ils tombaient dans le panneau. `PZ(el, x, y, w)` mesure le facteur réel (décalage de 100 px CSS → px à l'écran) et divise ; en portrait la rangée est posée à sa vraie hauteur au-dessus du panneau ; la croix ne dépasse plus le bord droit (412 × 915, texte agrandi). Tablette en paysage : panneau élargi quand les onglets de classeur sont posés (`min(620px, 100vw − 300px)`).
+  - Tableau souvenir : plus de case à cocher dessinée sur les pastilles de couleur, les « Aa », le format et les cadres (`.shcol`, `.shfnt`, `.shfmt`, `.shfr` exclus de `shcoche`).
+  - Carte des tournées : « Partir » collant masque proprement ce qui défile dessous ; « L'accueil reste ouvert » (accord selon le nom de la salle).
+  - IAKA en paysage très bas (≤ 400 px) : photo à 118 px, description sur 2 lignes, double page à `zoom .88` : plus rien de coupé en 740 × 360.
+  - Textes relevés à 9-10 px : « année N » de l'éphéméride (chiffre du jour 19 px), « € » des prix IAKA, « Centres d'intérêt » et « Autre CV » du CV, « 4/4 » du tableau de service. Accueil : boutons du coin 14 px plus haut (« À propos » était coupé). Pétanque en portrait : « EN FACE » décalé de 22 px. Partenaires en paysage bas : nom sur deux lignes au lieu de « … ».
+  - Non fait : textes d'IAKA qui débordent sur tablette en paysage (« 210/335/460 € selon la taille », noms coupés), étiquette « DASRI plein » à 8,4 px sur 360 et 412.
