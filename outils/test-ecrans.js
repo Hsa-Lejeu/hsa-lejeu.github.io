@@ -14,6 +14,7 @@
 // « sous-barre » : une fois la fenêtre défilée jusqu'en bas, du texte reste sous une barre collée en bas
 // (boutons ou encadré en position sticky) : la fin du contenu ne peut pas être lue.
 // « erreur » : une erreur attrapée par oops() (v587) pendant l'écran.
+// Les voiles volontaires (#tabdim derrière un onglet ouvert, #ephv sous le menu de l'éphéméride) ne comptent pas : toucher le voile referme.
 // Le résumé final compte les problèmes par écran et par format ; 0 « caché » et 0 « dehors » est l'objectif.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const URL_=process.argv[2]||'http://localhost:8765/index.html';const OUT=process.argv[3]||'ecrans';const FILT=process.argv[4]||'';
@@ -59,7 +60,7 @@ const PROBE=()=>{const W=innerWidth,H=innerHeight,out=[];
   let box={l:0,t:0,r:W,b:H};if(sa){const q=sa.getBoundingClientRect();box={l:Math.max(0,q.left),t:Math.max(0,q.top),r:Math.min(W,q.right),b:Math.min(H,q.bottom)}}
   const cx=r.left+r.width/2,cy=r.top+r.height/2;
   if(!sa&&(r.left<-1||r.top<-1||r.right>W+1||r.bottom>H+1))out.push({k:'dehors',e:nm(e),r:[r.left|0,r.top|0,r.width|0,r.height|0]});
-  if(cx>=box.l&&cx<=box.r&&cy>=box.t&&cy<=box.b&&cx>=0&&cy>=0&&cx<W&&cy<H){const f=document.elementFromPoint(cx,cy);if(f&&f!==e&&!e.contains(f)&&!f.contains(e)){const fb=f.closest('button,[onclick],a,input,select');const sheet=document.querySelector('#app.open')&&f.closest('#phead,#side')&&!e.closest('#phead,#side');if(!(fb&&e.contains(fb))&&!sheet)out.push({k:'caché',e:nm(e),par:nm(f),r:[r.left|0,r.top|0,r.width|0,r.height|0]})}}
+  if(cx>=box.l&&cx<=box.r&&cy>=box.t&&cy<=box.b&&cx>=0&&cy>=0&&cx<W&&cy<H){const f=document.elementFromPoint(cx,cy);if(f&&f!==e&&!e.contains(f)&&!f.contains(e)){const fb=f.closest('button,[onclick],a,input,select');const sheet=document.querySelector('#app.open')&&f.closest('#phead,#side')&&!e.closest('#phead,#side');const veil=!!f.closest('#tabdim,#ephv');if(!(fb&&e.contains(fb))&&!sheet&&!veil)out.push({k:'caché',e:nm(e),par:nm(f),r:[r.left|0,r.top|0,r.width|0,r.height|0]})}}
   if((r.width<28||r.height<28)&&!(sa&&(cy<box.t||cy>box.b)))out.push({k:'petit',e:nm(e),r:[r.width|0,r.height|0]})}
  // le bouton d'une fenêtre à liste défilante doit rester à l'écran sans faire défiler
  for(const e of document.querySelectorAll('#xpov .xpbt button')){const r=vis(e);if(r&&(r.bottom>H+1||r.top<-1))out.push({k:'dehors',e:nm(e),r:[r.left|0,r.top|0,r.width|0,r.height|0]})}
