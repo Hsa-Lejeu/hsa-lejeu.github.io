@@ -51,46 +51,46 @@
    "label": "Accueille chaque personne sans jugement"
   },
   {
-   "src": "screenshots/03_debat.png",
+   "src": "screenshots/03_catalogue.png",
+   "sizes": "1920x1080",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Meuble ta halte avec le catalogue IAKA"
+  },
+  {
+   "src": "screenshots/04_partenaires.png",
+   "sizes": "1920x1080",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Signe avec les partenaires du quartier"
+  },
+  {
+   "src": "screenshots/05_equipe.png",
+   "sizes": "1920x1080",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Recrute une équipe qui a du caractère"
+  },
+  {
+   "src": "screenshots/06_debat.png",
    "sizes": "1920x1080",
    "type": "image/png",
    "form_factor": "wide",
    "label": "Affronte Cédric Crotti en débat public"
   },
   {
-   "src": "screenshots/04_petanque.png",
+   "src": "screenshots/07_petanque.png",
    "sizes": "1920x1080",
    "type": "image/png",
    "form_factor": "wide",
    "label": "Gagne le quartier à la pétanque"
   },
   {
-   "src": "screenshots/05_tableau.png",
+   "src": "screenshots/08_tableau.png",
    "sizes": "1920x1080",
    "type": "image/png",
    "form_factor": "wide",
    "label": "Compose ton tableau souvenir"
-  },
-  {
-   "src": "screenshots/06_dilemme.png",
-   "sizes": "1920x1080",
-   "type": "image/png",
-   "form_factor": "wide",
-   "label": "Arbitre les dilemmes du quotidien"
-  },
-  {
-   "src": "screenshots/07_courrier.png",
-   "sizes": "1920x1080",
-   "type": "image/png",
-   "form_factor": "wide",
-   "label": "Réponds au courrier du quartier"
-  },
-  {
-   "src": "screenshots/08_quartier.png",
-   "sizes": "1920x1080",
-   "type": "image/png",
-   "form_factor": "wide",
-   "label": "Fais vivre tout un quartier"
   },
   {
    "src": "screenshots/p01_titre.png",
@@ -107,46 +107,46 @@
    "label": "Accueille chaque personne sans jugement"
   },
   {
-   "src": "screenshots/p03_debat.png",
+   "src": "screenshots/p03_catalogue.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Meuble ta halte avec le catalogue IAKA"
+  },
+  {
+   "src": "screenshots/p04_partenaires.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Signe avec les partenaires du quartier"
+  },
+  {
+   "src": "screenshots/p05_equipe.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Recrute une équipe qui a du caractère"
+  },
+  {
+   "src": "screenshots/p06_debat.png",
    "sizes": "1080x1920",
    "type": "image/png",
    "form_factor": "narrow",
    "label": "Affronte Cédric Crotti en débat public"
   },
   {
-   "src": "screenshots/p04_petanque.png",
+   "src": "screenshots/p07_petanque.png",
    "sizes": "1080x1920",
    "type": "image/png",
    "form_factor": "narrow",
    "label": "Gagne le quartier à la pétanque"
   },
   {
-   "src": "screenshots/p05_tableau.png",
+   "src": "screenshots/p08_tableau.png",
    "sizes": "1080x1920",
    "type": "image/png",
    "form_factor": "narrow",
    "label": "Compose ton tableau souvenir"
-  },
-  {
-   "src": "screenshots/p06_dilemme.png",
-   "sizes": "1080x1920",
-   "type": "image/png",
-   "form_factor": "narrow",
-   "label": "Arbitre les dilemmes du quotidien"
-  },
-  {
-   "src": "screenshots/p07_courrier.png",
-   "sizes": "1080x1920",
-   "type": "image/png",
-   "form_factor": "narrow",
-   "label": "Réponds au courrier du quartier"
-  },
-  {
-   "src": "screenshots/p08_quartier.png",
-   "sizes": "1080x1920",
-   "type": "image/png",
-   "form_factor": "narrow",
-   "label": "Fais vivre tout un quartier"
   }
  ]
 }

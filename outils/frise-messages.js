@@ -65,6 +65,9 @@ const DUR = +(process.argv[2]||240)*1000, READ = +(process.argv[3]||2500), OUT =
    // guide naloxone (v550) : « On en commande », puis l'onglet Soins et « Naloxone ×5 », puis « Compris »
    {const n=$('nalg');if(n&&n.getBoundingClientRect().width>0){const x=[...n.querySelectorAll('button')].find(x=>/On en commande|Compris/.test(x.innerText)&&x.getBoundingClientRect().width>0);if(x)return {k:'nalg:'+x.innerText.slice(0,20),...ctr(x)};const bn=$('bn');if(bn&&vis(bn)&&!bn.disabled){bn.scrollIntoView({block:'center'});return {k:'nalg:naloxone',...ctr(bn)}}const tb=document.querySelector('#tabs button[onclick="tab(1)"]');if(tb&&vis(tb))return {k:'nalg:soins',...ctr(tb)}}}
    {const g=$('gdr');if(g&&getComputedStyle(g).display!='none'&&getComputedStyle(g).visibility!='hidden'){const r=g.getBoundingClientRect();if(r.width>0)return {k:'guide',x:r.left+r.width/2,y:r.top+r.height/2}}}
+   // v1008 : un onglet resté ouvert (ou le menu de l'éphéméride) met le jeu en pause : le refermer
+   {const ev=$('ephv');if(ev&&vis(ev)){try{window.__eph&&__eph.close?__eph.close():document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))}catch(_){}return {k:'eph-close',x:-1,y:-1}}}
+   {const ap=$('app');if(ap&&ap.classList.contains('open')&&(!m||m.hidden)){const x=document.querySelector('#app.open #phead button[onclick="tab(-1)"]');if(x&&vis(x)&&top(x))return {k:'onglet',...ctr(x)};try{tab(-1)}catch(_){}return {k:'onglet:tab(-1)',x:-1,y:-1}}}
    const c=$('ctip'); if(c&&c.classList.contains('on')){const x=c.querySelector('button');const r=x.getBoundingClientRect();if(r.width>0&&r.top<innerHeight)return {k:'tip',...ctr(x)}}
    const call=[...document.querySelectorAll('.al.call')].find(vis); if(call) return {k:'call',...ctr(call)};
    const u=$('ulp'); if(u&&vis(u)){const x=u.querySelector('.ub button');if(x)return {k:'nouveau',...ctr(x)}}
@@ -73,7 +76,7 @@ const DUR = +(process.argv[2]||240)*1000, READ = +(process.argv[3]||2500), OUT =
    const ov=[...document.querySelectorAll('div')].find(d=>vis(d)&&/Touche l’écran pour continuer|Touche pour continuer/.test(d.textContent)&&d.textContent.length<600); if(ov) return {k:'tap',...ctr(ov)};
    return null;
   });
-  if(a){ if(process.env.V)console.error(((Date.now()-t0)/1000|0)+'s',a.k,Math.round(a.x),Math.round(a.y)); await p.waitForTimeout(a.k==='guide'?1200:READ); await p.mouse.click(a.x,a.y); if(a.k===last){same++; if(same>8){await p.mouse.click(187,620);same=0}} else same=0; last=a.k; await p.waitForTimeout(500);}
+  if(a){ if(process.env.V)console.error(((Date.now()-t0)/1000|0)+'s',a.k,Math.round(a.x),Math.round(a.y)); await p.waitForTimeout(a.k==='guide'?1200:READ); if(a.x>=0)await p.mouse.click(a.x,a.y); if(a.k===last){same++; if(same>8){await p.mouse.click(187,620);same=0}} else same=0; last=a.k; await p.waitForTimeout(500);}
   else await p.waitForTimeout(400);
  }
  const log=ALL;
