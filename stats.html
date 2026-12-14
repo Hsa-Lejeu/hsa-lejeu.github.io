@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Statistiques · Halte Soins Addictions</title>
+<style>
+:root{--bg:#fffaf0;--fg:#2a2433;--mu:#6b6070;--li:#e4d8bf;--ac:#2f7a2a;--ac2:#e0631e;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1a22;--fg:#f1ece2;--mu:#b3a9b6;--li:#3a3442;--ac:#7cc46f;--ac2:#f2955a;--card:#26222c;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+h1{font-size:22px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.row button{font:inherit;padding:6px 12px;border:2px solid var(--fg);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.row button.on{background:var(--fg);color:var(--bg)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 20px}
+.k div{background:var(--card);border:2px solid var(--li);border-radius:10px;padding:10px 12px}
+.k b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.k small{color:var(--mu)}
+svg{width:100%;height:auto;display:block;margin:0 0 20px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--li);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-weight:600}
+form{display:flex;gap:8px;flex-wrap:wrap}input{font:inherit;padding:8px;border:2px solid var(--fg);border-radius:8px;min-width:0;flex:1;background:var(--card);color:var(--fg)}
+.err{color:var(--ac2)}
+</style></head><body><main>
+<h1>Statistiques du jeu</h1>
+<p class="s">Compteurs anonymes : aucun identifiant, aucune donnée de partie.</p>
+<div id="out"></div>
+</main>
+<script>
+(function(){
+const U='https://qxehwttangniwezajdqv.supabase.co/rest/v1/rpc/hsa_stats',K='sb_publishable_5o7KzbXRKd2Pgf5XXyBQEQ_7WdKQUFM';
+const out=document.getElementById('out');
+let key='';try{key=localStorage.getItem('hsa-stats-k')||''}catch(_){}
+const m=location.hash.match(/k=([A-Za-z0-9]+)/);if(m){key=m[1];try{localStorage.setItem('hsa-stats-k',key)}catch(_){}history.replaceState(null,'',location.pathname)}
+let days=30;
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const ask=e=>{out.innerHTML=(e?'<p class="err">'+esc(e)+'</p>':'')+'<form><input type="password" placeholder="Clé" aria-label="Clé"><button>Voir</button></form>';
+ out.querySelector('form').onsubmit=ev=>{ev.preventDefault();key=out.querySelector('input').value.trim();try{localStorage.setItem('hsa-stats-k',key)}catch(_){}load()}};
+const sum=(o,re)=>Object.entries(o||{}).filter(([k])=>re.test(k)).reduce((a,[,n])=>a+n,0);
+const fr=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+function chart(J){if(!J.length)return '';const W=700,H=180,P=28,mx=Math.max(1,...J.map(r=>r.joueurs));const bw=(W-P)/J.length;
+ let g='';J.forEach((r,i)=>{const h=(H-30)*r.joueurs/mx,a=(H-30)*r.appli/mx,x=P+i*bw;g+=`<rect x="${x+1}" y="${H-20-h}" width="${Math.max(1,bw-2)}" height="${h}" fill="var(--ac)"><title>${fr(r.d)} : ${r.joueurs} appareils (${r.appli} appli)</title></rect><rect x="${x+1}" y="${H-20-a}" width="${Math.max(1,bw-2)}" height="${a}" fill="var(--ac2)"/>`});
+ const t=[J[0],J[J.length-1]];
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Appareils par jour"><text x="0" y="12" font-size="11" fill="var(--mu)">${mx}</text><line x1="${P}" x2="${W}" y1="${H-20}" y2="${H-20}" stroke="var(--li)"/>${g}<text x="${P}" y="${H-4}" font-size="11" fill="var(--mu)">${fr(t[0].d)}</text><text x="${W}" y="${H-4}" font-size="11" fill="var(--mu)" text-anchor="end">${fr(t[1].d)}</text></svg><p class="s">Vert : appareils différents par jour, orange : dont l’appli Android.</p>`}
+async function load(){if(!key)return ask();out.innerHTML='<p class="s">Chargement…</p>';
+ let r;try{const res=await fetch(U,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_cle:key,p_jours:days})});r=await res.json()}catch(e){return ask('Pas de réponse du serveur.')}
+ if(!r||r.erreur)return ask(r&&r.erreur==='clé invalide'?'Clé invalide.':'Erreur.');
+ const P=r.periode||{},T=r.total||{},J=r.jours||[];
+ const k=(lab,n,sub)=>`<div><b>${n}</b>${lab}${sub?'<br><small>'+sub+'</small>':''}</div>`;
+ const fins=['good','mid','bad'].map(x=>sum(P,new RegExp('^fin:'+x+'/'))).join(' / ');
+ out.innerHTML=`<div class="row">${[7,30,90,365].map(d=>`<button data-d="${d}" class="${d==days?'on':''}">${d} jours</button>`).join('')}</div>
+ <div class="k">${k('appareils-jours',sum(P,/^jour\//),'dont appli : '+sum(P,/^jour\/app/))}${k('lancements',sum(P,/^lance\//))}${k('nouvelles parties',sum(P,/^nouvelle/),'découverte '+sum(P,/^nouvelle:e/)+' · normal '+sum(P,/^nouvelle:n/)+' · difficile '+sum(P,/^nouvelle:h/))}${k('arrivées en année 2',sum(P,/^an2\//))}${k('arrivées en année 3',sum(P,/^an3\//))}${k('parties finies',sum(P,/^fin/),'bonne / moyenne / mauvaise : '+fins)}${k('pétanque ouverte',sum(P,/^peta\//))}${k('tableau souvenir ouvert',sum(P,/^tableau\//))}</div>
+ ${chart(J)}
+ <div class="tw"><table><thead><tr><th>Jour</th><th>Appareils</th><th>dont appli</th><th>Lancements</th><th>Parties</th><th>Fins</th></tr></thead><tbody>${J.slice().reverse().map(x=>`<tr><td>${fr(x.d)}</td><td>${x.joueurs}</td><td>${x.appli}</td><td>${x.lancements}</td><td>${x.parties}</td><td>${x.fins}</td></tr>`).join('')}</tbody></table></div>
+ <p class="s">Depuis le début${r.debut?' ('+new Date(r.debut).toLocaleDateString('fr-FR')+')':''} : ${sum(T,/^jour\//)} appareils-jours, ${sum(T,/^nouvelle/)} parties commencées, ${sum(T,/^fin/)} finies.</p>`;
+ out.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{days=+b.dataset.d;load()})}
+load();
+})();
+</script>
+</body></html>
