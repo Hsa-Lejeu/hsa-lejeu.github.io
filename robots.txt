@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /stats.html
+Disallow: /pwa.html
+Disallow: /outils/
+Disallow: /android/
+
+Sitemap: https://hsa-lejeu.github.io/sitemap.xml
