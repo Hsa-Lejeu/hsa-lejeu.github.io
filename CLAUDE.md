@@ -916,3 +916,8 @@ Versions du 19 au 25 novembre 2026 (v818-v822, notées en v822 d'après les dép
   - Carte à gagner : un toucher ouvre son indice en entier (`albTip`). Cinq indices disent maintenant qui suivre (Jess, Jawad, Patrick).
   - Fiche : « Fais glisser pour pivoter » est posé sur l'image, boutons toujours à l'écran.
   - Ne pas mettre de texte directement dans un élément `display:flex` : le glossaire en fait des colonnes (« LesDASRI ») ; l'envelopper dans un `<span>`. Patch rejouable sur la v1125 : `/home/claude/w/ika/alb.py` (hors dépôt).
+- v1127 (demande de l'utilisateur : finir IAKA ; enregistrée en local, PAS publiée) : la présentation de la v1120 (vraie salle en grand, étiquettes reliées aux meubles) est étendue aux neuf salles (`ROOMS=[0..8]` du script `v1120ika`). Jardin, local voisin, annexe et couloirs gardent l'ancienne page.
+  - Portrait : trois étiquettes au plus par rangée (au-delà, le meuble le plus haut passe au-dessus de la salle), rangée de trois en colonnes (`.ka-ls.c3`), « Modifier la salle » sur sa ligne (`.ka-m1`). Paysage et ordinateur : étiquettes rangées par hauteur du meuble ; salle très meublée = une ligne par meuble (`.iksp.dz`). Catalogue plus large sur ordinateur, `min-height` corrigée sur tablette (zoom 1,35).
+  - Les meubles de la page de gauche (au-delà de six) sont lus aussi. `iPlace` tient compte des places données aux meubles pas encore achetés (au labo, plante et machine à café étaient au même endroit).
+  - `__iPl(k)` lit la bonne feuille pour l'imprimante (`OFU` / `OFI`, exposés) : elle s'affichait en armoire.
+  - Contrôle hors dépôt : `/home/claude/w/ika/ro.js [plskdt] [mix|all|none]`. Seul le 360 × 640 défile encore un peu (salle de repos).
