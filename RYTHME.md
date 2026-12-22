@@ -51,6 +51,8 @@ Exceptions, qui passent avant tout délai : un danger (surdose, accident d'expos
 
 Le courrier de doléances de l'année 2 a son propre rendez-vous (v1007) : un par mois, à partir du 20, dès qu'aucune fenêtre n'est ouverte. Il ne passe pas par la file et ne compte pas dans le délai entre deux fenêtres ; la scène suivante attend seulement 6 s après lui. Avant, ses 11 courriers par an prenaient un créneau sur trois et faisaient attendre les récits des semaines.
 
+Le verdict de la HAS (v1133) s'ouvre dès la fin de la visite, sans passer par la file : le joueur vient de voir les évaluatrices, il attend la suite. La réponse d'un·e riverain·e à une lettre est un message de niveau 3 (bulle et journal), douze jours après.
+
 ## 5. Temps de lecture
 
 Un message de niveau 3 reste affiché au moins 1 s + 40 ms par caractère, sans plafond inférieur à ce calcul. S'il est trop long pour être lu ainsi, il est trop long : le raccourcir ou le passer en fenêtre.
