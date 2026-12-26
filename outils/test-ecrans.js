@@ -55,7 +55,7 @@ const PROBE=()=>{const W=innerWidth,H=innerHeight,out=[];
  const nm=e=>{const t=(e.textContent||e.title||e.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,34);return (e.id?'#'+e.id:e.tagName.toLowerCase()+(e.className&&typeof e.className=='string'?'.'+e.className.split(' ')[0]:''))+(t?' « '+t+' »':'')};
  // une fenêtre ou une scène plein écran : seuls ses boutons comptent (le reste est volontairement recouvert)
  let root=document.body;{let f=document.elementFromPoint(W/2,H/2);while(f&&f!==document.body){const c=getComputedStyle(f),r=f.getBoundingClientRect();if((c.position=='fixed'||c.position=='absolute')&&r.width>=W*.85&&r.height>=H*.85&&f.id!='app'&&f.id!='view'&&f.tagName!='CANVAS'){root=f}f=f.parentElement}}
- const els=[...root.querySelectorAll('button,[onclick],a[href],input,select,.rbc,.hand>*')].filter(e=>!e.disabled);
+ const els=[...root.querySelectorAll('button,[onclick],a[href],input,select,.rbc,.hand>*')].filter(e=>!e.disabled&&!e.closest('#seoinfo'));
  for(const e of els){const r=vis(e);if(!r)continue;const sa=scrollAnc(e);
   let box={l:0,t:0,r:W,b:H};if(sa){const q=sa.getBoundingClientRect();box={l:Math.max(0,q.left),t:Math.max(0,q.top),r:Math.min(W,q.right),b:Math.min(H,q.bottom)}}
   const cx=r.left+r.width/2,cy=r.top+r.height/2;

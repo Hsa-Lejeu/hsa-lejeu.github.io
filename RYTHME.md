@@ -51,6 +51,8 @@ Exceptions, qui passent avant tout délai : un danger (surdose, accident d'expos
 
 Le courrier de doléances de l'année 2 a son propre rendez-vous (v1007) : un par mois, à partir du 20, dès qu'aucune fenêtre n'est ouverte. Il ne passe pas par la file et ne compte pas dans le délai entre deux fenêtres ; la scène suivante attend seulement 6 s après lui. Avant, ses 11 courriers par an prenaient un créneau sur trois et faisaient attendre les récits des semaines.
 
+Les rendez-vous de l'année et le festival du square (v1145) ont une date : la question s'ouvre le jour prévu (une semaine avant le rendez-vous, le premier jour du festival), dès qu'aucune fenêtre n'est ouverte, sans passer par la file ; la scène suivante attend seulement 6 s. Le « jour J » s'affiche le jour même. Avant, en année 1 (40 s entre deux fenêtres), « Dans quelques jours, le 1er décembre » arrivait mi-janvier.
+
 Le verdict de la HAS (v1133) s'ouvre dès la fin de la visite, sans passer par la file : le joueur vient de voir les évaluatrices, il attend la suite. La réponse d'un·e riverain·e à une lettre est un message de niveau 3 (bulle et journal), douze jours après.
 
 ## 5. Temps de lecture
