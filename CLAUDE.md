@@ -1037,3 +1037,9 @@ Versions du 19 au 25 novembre 2026 (v818-v822, notées en v822 d'après les dép
   - `nvDark` (ombre de nuit) ne dessine plus que dans le canevas du plan (`#c`).
   - Les personnages gris de la scène de l'épicerie sont de vrais personnages aux cheveux gris, pas un défaut.
   - Patch rejouable sur la v1144 : `/home/claude/w/v1146/p.py` (qui enchaîne `p2.py` et `p3.py`) ; bancs `fa.js` (fenêtres à deux portraits), `db.js`, `sg.js`. `sante.js` : 0 défaut.
+- v1147 (passe de test du 26 décembre sur la pétanque, la fin de partie et le tableau souvenir ; enregistrée en local, PAS publiée) :
+  - Tableau souvenir : « Mélanger les places » et « Tableau surprise » (`shuf`) posaient des autocollants sur le titre, le slogan et le gros titre de la gazette ; chaque autocollant est retiré au sort jusqu'à 14 fois tant qu'il tombe sur l'un des trois (`AV_`, places après mélange, 70 px de marge).
+  - Fin moyenne : « Il te manquait N points de note finale (82 sur 100, il en fallait 95). » au lieu de « (82/100 sur 95) ».
+  - Vérifié sans défaut : pétanque (match joué par le robot en portrait jusqu'à la 2e manche, mesure, replay, changement de terrain ; fin de match en paysage, FANNY, retour à la halte), fin de partie (bonne fin en paysage, fin moyenne en portrait, mauvaise fin en 740 × 360 et 1440 × 900, souvenirs, générique, dernier écran), tableau souvenir (quatre tiroirs, options, surprise, élément choisi en 390 × 844, 844 × 390, 740 × 360, 1440 × 900 : aucun bouton hors écran, aucune erreur). `sante.js` : 0 défaut.
+  - Relevé, non changé : dernier écran de fin en 740 × 360, la ligne « Comme toi, N % des joueur·ses… » est sous le pli (51 px à faire défiler) ; tableau en paysage bas, tiroir ouvert : l'aperçu est petit (307 × 175) et le tiroir Texte défile.
+  - Bancs hors dépôt : `/home/claude/w/v1147/` (`full.js` match, `tb.js` tableau, `su.js` surprise) ; patch dans `/home/claude/w/v1146/p3.py`.
