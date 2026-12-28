@@ -5,6 +5,7 @@ Méthode de travail avec l'utilisateur (13 novembre 2026) :
 - Planches de contrôle : toujours les rendre à partir de la version qui vient d'être publiée, avec les vrais personnages du jeu (évaluer la scène dans la portée du script principal), jamais à partir d'un rendu antérieur à la dernière correction. Si un rendu est partiel (personnages absents, scène non jouée), le dire dans la légende.
 - Demande ambiguë (« enlève-le », « recule », « descends ») : poser une question d'une ligne avant de publier une interprétation.
 - Un même type de défaut signalé deux fois : écrire un contrôle automatique (comme `outils/pieds-sur-meubles.js`) plutôt que corriger au cas par cas.
+- À chaque version mise en ligne (demande de l'utilisateur, 28 décembre 2026) : ne pas oublier itch.io. Fabriquer le zip (`python3 outils/mkitch.py /home/claude/w/itch/hsa-itch.zip`), le lui envoyer dans la même réponse et lui rappeler de le déposer sur itch (itch ne se met pas à jour tout seul). Dernière version déposée sur itch : v1153 (28 décembre 2026) ; mettre ce numéro à jour quand il confirme un dépôt.
 - Retours d'une autre IA transmis par l'utilisateur : elle travaille sur des captures ; vérifier dans le code avant d'agir (raccourci ou fonction supposés, objets déjà tirés du pack).
 
 Avant d'ajouter, de modifier, de déplacer ou de supprimer un message affiché au joueur (fenêtre, scène, conseil de Camille, bulle, alerte, « Nouveau ! », toast), lire `RYTHME.md` et respecter ses règles. Après un tel changement, mesurer avec `outils/frise-messages.js` (règle 9).
